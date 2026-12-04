@@ -202,6 +202,31 @@ const grcModules = [
   },
 ]
 
+const specialisations = {
+  vapt: {
+    badge: 'A. VAPT',
+    icon: 'key',
+    title: 'Vulnerability Assessment & Penetration Testing',
+    tagline: 'Learn Ethical Hacking and Application Security Testing',
+    intro:
+      'VAPT focuses on identifying security vulnerabilities in websites, web applications, networks and other digital systems. As a VAPT trainee, you will learn how to assess security, identify weaknesses, understand their impact and prepare professional security reports.',
+    modules: vaptModules,
+    outcome:
+      'You will understand how to conduct authorised security assessments, identify vulnerabilities, validate findings and communicate security risks through structured reports.',
+  },
+  grc: {
+    badge: 'B. GRC',
+    icon: 'scale',
+    title: 'Governance, Risk & Compliance',
+    tagline: 'Learn How Organisations Manage Information Security',
+    intro:
+      'GRC focuses on how organisations manage information security and meet recognised standards and regulatory requirements. As a GRC trainee, you will learn how to develop security documentation, assess risks, manage assets and understand compliance requirements.',
+    modules: grcModules,
+    outcome:
+      'You will understand how organisations establish and maintain an information security management system, manage security risks, prepare policies and support internal and external audits.',
+  },
+}
+
 const roadmap = [
   { title: 'Month 1 — Fundamentals', desc: 'Cybersecurity basics and domain introduction.' },
   { title: 'Month 2 — Technical Training', desc: 'Tools, methodologies and practical exercises.' },
@@ -285,6 +310,8 @@ const inquiryOptions = [
 
 export default function TrainingPage() {
   const [programmeBExpanded, setProgrammeBExpanded] = useState(false)
+  const [activeSpec, setActiveSpec] = useState('vapt')
+  const activeSpecialisation = specialisations[activeSpec]
 
   usePageMeta(
     'Cybersecurity Training & Internship Programme | ITC India CyberSec',
@@ -314,11 +341,13 @@ export default function TrainingPage() {
           />
           <div className="training-glance-grid">
             <div className="svc-intro-card training-glance-card">
+              <span className="training-glance-clip" aria-hidden="true"></span>
               <span className="training-glance-kicker">At a glance</span>
               <h3 className="svc-glance-title">Programme Highlights</h3>
               <CheckList items={programmeHighlights} />
             </div>
             <div className="svc-intro-card training-glance-card">
+              <span className="training-glance-clip" aria-hidden="true"></span>
               <span className="training-glance-kicker">Fees &amp; Tracks</span>
               <h3 className="svc-glance-title">Programme at a Glance</h3>
               <CheckList items={programmeAtAGlance} />
@@ -413,65 +442,94 @@ export default function TrainingPage() {
         </div>
       </section>
 
-      <section className="section-padding svc-bg-white">
+      <section className="section-padding training-spec-section">
         <div className="container">
-          <SectionHeader
-            label="Step 2"
-            title="Choose Your Cybersecurity"
-            highlight="Specialisation"
-            subtitle="You can select one of the following two domains according to your interests and career goals."
-          />
+          <div className="training-spec-head training-spec-head--editorial">
+            <div className="training-spec-step-row">
+              <span className="training-spec-step-num">02</span>
+              <span className="training-spec-step-label">Step Two</span>
+            </div>
+            <h2 className="training-spec-title">
+              Choose Your <span className="training-spec-title-gradient">Cybersecurity Specialisation</span>
+            </h2>
+            <div className="training-spec-divider" aria-hidden="true" />
+            <p className="training-spec-subtitle">
+              You can select one of the following two domains according to your interests and career goals.
+            </p>
+          </div>
 
-          <div className="training-spec-grid">
-            <article className="training-spec-card">
-              <div className="training-spec-head">
-                <div className="training-spec-top">
-                  <span className="training-card-icon"><Icon name="key" /></span>
-                  <span className="training-badge">A. VAPT</span>
-                </div>
-                <h3>Vulnerability Assessment &amp; Penetration Testing</h3>
-                <p className="training-spec-tagline">Learn Ethical Hacking and Application Security Testing</p>
-                <p>
-                  VAPT focuses on identifying security vulnerabilities in websites, web applications, networks and other digital systems. As a VAPT trainee, you will learn how to assess security, identify weaknesses, understand their impact and prepare professional security reports.
-                </p>
-              </div>
-
-              {vaptModules.map((module) => (
-                <div className="training-module" key={module.title}>
-                  <h4>{module.title}</h4>
-                  <CheckList items={module.items} />
-                </div>
+          <div className="training-spec-layout">
+            <div className="training-spec-rail" role="tablist" aria-label="Cybersecurity specialisations">
+              {Object.entries(specialisations).map(([key, spec]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  id={`training-spec-tab-${key}`}
+                  data-spec={key}
+                  aria-selected={activeSpec === key}
+                  aria-controls="training-spec-panel"
+                  className={`training-spec-option ${activeSpec === key ? 'is-active' : ''}`}
+                  onClick={() => setActiveSpec(key)}
+                >
+                  <span className="training-spec-option-icon"><Icon name={spec.icon} /></span>
+                  <span className="training-spec-option-text">
+                    <span className="training-spec-option-badge">{spec.badge}</span>
+                    <span className="training-spec-option-title">{spec.title}</span>
+                    <span className="training-spec-option-hint">{spec.tagline}</span>
+                  </span>
+                  <span className="training-spec-option-arrow" aria-hidden="true">→</span>
+                </button>
               ))}
 
-              <div className="training-outcome">
-                <strong>Practical Learning Outcome:</strong> You will understand how to conduct authorised security assessments, identify vulnerabilities, validate findings and communicate security risks through structured reports.
+              <div className="training-spec-rail-note">
+                <Icon name="badge" />
+                <span>Choose the domain that matches your career goals. You can discuss the right fit with our team.</span>
               </div>
-            </article>
+            </div>
 
-            <article className="training-spec-card">
-              <div className="training-spec-head">
-                <div className="training-spec-top">
-                  <span className="training-card-icon"><Icon name="scale" /></span>
-                  <span className="training-badge">B. GRC</span>
+            <div
+              key={activeSpec}
+              className="training-spec-content"
+              data-spec={activeSpec}
+              id="training-spec-panel"
+              role="tabpanel"
+              aria-labelledby={`training-spec-tab-${activeSpec}`}
+            >
+              <div className="training-spec-hero">
+                <div className="training-spec-content-head">
+                  <span className="training-spec-content-icon"><Icon name={activeSpecialisation.icon} /></span>
+                  <div>
+                    <span className="training-spec-content-kicker">{activeSpecialisation.badge}</span>
+                    <h3>{activeSpecialisation.title}</h3>
+                    <p className="training-spec-content-tagline">{activeSpecialisation.tagline}</p>
+                  </div>
                 </div>
-                <h3>Governance, Risk &amp; Compliance</h3>
-                <p className="training-spec-tagline">Learn How Organisations Manage Information Security</p>
-                <p>
-                  GRC focuses on how organisations manage information security and meet recognised standards and regulatory requirements. As a GRC trainee, you will learn how to develop security documentation, assess risks, manage assets and understand compliance requirements.
-                </p>
               </div>
 
-              {grcModules.map((module) => (
-                <div className="training-module" key={module.title}>
-                  <h4>{module.title}</h4>
-                  <CheckList items={module.items} />
+              <div className="training-spec-body">
+                <p className="training-spec-content-intro">{activeSpecialisation.intro}</p>
+
+                <div className="training-spec-modules-head">
+                  <span>Curriculum</span>
+                  <span className="training-spec-modules-count">{activeSpecialisation.modules.length} Modules</span>
                 </div>
-              ))}
 
-              <div className="training-outcome">
-                <strong>Practical Learning Outcome:</strong> You will understand how organisations establish and maintain an information security management system, manage security risks, prepare policies and support internal and external audits.
+                <div className="training-module-grid">
+                  {activeSpecialisation.modules.map((module, index) => (
+                    <div className="training-module" key={module.title}>
+                      <span className="training-module-num">{String(index + 1).padStart(2, '0')}</span>
+                      <h4>{module.title.replace(/^\d+\.\s*/, '')}</h4>
+                      <CheckList items={module.items} />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="training-outcome">
+                  <strong>Practical Learning Outcome:</strong> {activeSpecialisation.outcome}
+                </div>
               </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>
