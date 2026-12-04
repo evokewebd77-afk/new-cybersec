@@ -2,7 +2,9 @@
 import './App.css'
 import './pages/service-page.css'
 import Icon from './components/Icon'
+import ThankYouPopup from './components/ThankYouPopup'
 import { submitInquiry } from './lib/submitInquiry'
+import { trackContactClick } from './lib/trackContactClick'
 import Soc2Type1Page from './pages/Soc2Type1Page'
 import Soc2Type2Page from './pages/Soc2Type2Page'
 import Soc3Page from './pages/Soc3Page'
@@ -18,6 +20,7 @@ import DroneSecurityPage from './pages/DroneSecurityPage'
 import IotSecurityPage from './pages/IotSecurityPage'
 import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
+import TrainingPage from './pages/TrainingPage'
 import { usePageMeta } from './pages/ServiceShared'
 
 const pathRoutes = {
@@ -46,11 +49,16 @@ const pathRoutes = {
   '/iot-security-testing': '/iot-security',
   '/iot-device-pentesting': '/iot-security',
   '/iot-device-testing': '/iot-security',
+  '/training': '/training',
+  '/cybersecurity-training': '/training',
+  '/training-internship': '/training',
+  '/internship': '/training',
   '/contact': '/contact',
   '/privacy': '/privacy',
   '/privacy-policy': '/privacy',
   '/terms': '/terms',
   '/terms-of-service': '/terms',
+  '/thank-you': '/thank-you',
 }
 
 const resolveRoute = () => {
@@ -79,6 +87,7 @@ const searchPages = [
   { title: 'Application Security (VAPT)', href: '#vapt-software', keywords: 'application penetration testing security' },
   { title: 'IoT & Drone Security', href: '#vapt-iot', keywords: 'iot device drone embedded testing' },
   { title: 'Red Teaming', href: '/red-teaming', keywords: 'red team adversary simulation offensive security' },
+  { title: 'Cybersecurity Training & Internship', href: '/training', keywords: 'training internship course student fresher ethical hacking vapt grc learning programme fee certificate' },
   { title: 'Certifications', href: '#certifications', keywords: 'iso 27001 iso 27701 standards' },
   { title: 'Contact Us', href: '/contact', keywords: 'contact email phone inquiry' },
 ]
@@ -87,6 +96,7 @@ function AboutPage() {
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
+  const [showThankYou, setShowThankYou] = useState(false)
   const [inquiryType, setInquiryType] = useState('')
 
   const handleFormSubmit = async (e) => {
@@ -96,9 +106,9 @@ function AboutPage() {
     setFormError('')
     try {
       await submitInquiry(form)
-      setFormSubmitted(true)
       form.reset()
-      setTimeout(() => setFormSubmitted(false), 5000)
+      setFormSubmitted(true)
+      setShowThankYou(true)
     } catch (error) {
       setFormError(error.message)
     } finally {
@@ -171,7 +181,7 @@ function AboutPage() {
               “We don’t just find vulnerabilities; we architect resilience.”
             </p>
             <p className="about-hero-text">
-              As the elite Information Security Division of ITC INDIA, we stand as the vanguard against modern cyber threats. We merge world-class ethical hacking with rigorous compliance audits to build unbreakable trust for enterprises worldwide.
+              As the elite IS Division of ITC INDIA, we stand as the vanguard against modern cyber threats. We merge world-class ethical hacking with rigorous compliance audits to build unbreakable trust for enterprises worldwide.
             </p>
             <a href="#about-contact" className="btn btn-orange" onClick={scrollToContact}>Consult Our Experts →</a>
           </div>
@@ -296,26 +306,26 @@ function AboutPage() {
                 <p>Our cybersecurity and audit team has received your inquiry and will contact you within 24 business hours.</p>
               </div>
             ) : (
-              <form className="inquiry-form" onSubmit={handleFormSubmit}>
+              <form className="inquiry-form" method="post" onSubmit={handleFormSubmit}>
                 <div className="form-row-2">
                   <div className="form-group">
                     <label htmlFor="aboutFullName">Full Name</label>
-                    <input id="aboutFullName" name="fullName" type="text" className="form-input" placeholder="Full Name" required />
+                    <input id="aboutFullName" name="fullName" type="text" autoComplete="name" className="form-input" placeholder="Full Name" required />
                   </div>
                   <div className="form-group">
                     <label htmlFor="aboutEmail">Email Address</label>
-                    <input id="aboutEmail" name="email" type="email" className="form-input" placeholder="Email Address" required />
+                    <input id="aboutEmail" name="email" type="email" autoComplete="email" className="form-input" placeholder="Email Address" required />
                   </div>
                 </div>
 
                 <div className="form-row-2">
                   <div className="form-group">
                     <label htmlFor="aboutPhone">Phone Number</label>
-                    <input id="aboutPhone" name="phone" type="tel" className="form-input" placeholder="Phone Number" required />
+                    <input id="aboutPhone" name="phone" type="tel" autoComplete="tel" className="form-input" placeholder="Phone Number" required />
                   </div>
                   <div className="form-group">
                     <label htmlFor="aboutOrg">Company / Organization</label>
-                    <input id="aboutOrg" name="organization" type="text" className="form-input" placeholder="Company / Organization" required />
+                    <input id="aboutOrg" name="organization" type="text" autoComplete="organization" className="form-input" placeholder="Company / Organization" required />
                   </div>
                 </div>
 
@@ -336,7 +346,7 @@ function AboutPage() {
                     <option value="ISO 27701">ISO 27701</option>
                     <option value="SOC L2">SOC L2 (SOC 2 Audit)</option>
                     <option value="SOC L3">SOC L3 (SOC 3 Audit)</option>
-                    <option value="HIPAA">HIPAA Audit</option>
+                    <option value="HIPAA Readiness">HIPAA Readiness</option>
                     <option value="WAPT">WAPT (Website Testing)</option>
                     <option value="VAPT">VAPT (Application Testing)</option>
                     <option value="AI/ML Testing">AI/ML Testing</option>
@@ -359,7 +369,7 @@ function AboutPage() {
                 </div>
 
                 <div className="form-checkbox-group">
-                  <input type="checkbox" id="aboutSubscribe" name="subscribe" value="yes" defaultChecked />
+                  <input type="checkbox" id="aboutSubscribe" name="subscribe" value="yes" />
                   <label htmlFor="aboutSubscribe">Subscribe to security &amp; compliance updates</label>
                 </div>
 
@@ -368,13 +378,14 @@ function AboutPage() {
                 {formError && <p className="form-error" role="alert">{formError}</p>}
 
                 <button type="submit" className="btn btn-orange btn-full" disabled={formSubmitting}>
-                  {formSubmitting ? 'Sending...' : 'Send Message'}
+                  {formSubmitting ? 'Sending...' : 'Get My Free Quote'}
                 </button>
               </form>
             )}
           </div>
         </div>
       </section>
+      <ThankYouPopup open={showThankYou} onClose={() => setShowThankYou(false)} />
     </main>
   )
 }
@@ -386,7 +397,8 @@ function App() {
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
-  const [inquiryType, setInquiryType] = useState('Audit')
+  const [showThankYou, setShowThankYou] = useState(false)
+  const [inquiryType, setInquiryType] = useState('')
   const [activeDropdown, setActiveDropdown] = useState(null)
   const [certTab, setCertTab] = useState('infosec')
   const [vaptTab, setVaptTab] = useState('web')
@@ -412,9 +424,11 @@ function App() {
   const isHipaa = route === '/hipaa'
   const isRedTeaming = route === '/red-teaming'
   const isWapt = route === '/wapt'
-  const isPrivacy = route === '/privacy'
-  const isTerms = route === '/terms'
-  const isServicePage = isAbout || isSoc2Type1 || isSoc2Type2 || isSoc3 || isIso27001 || isIso27000 || isIso27701 || isCloudSecurityReview || isApiMicroservicesSecurity || isDroneSecurity || isIotSecurity || isHipaa || isRedTeaming || isWapt || isPrivacy || isTerms
+  const isTraining = route === '/training'
+const isPrivacy = route === '/privacy'
+const isTerms = route === '/terms'
+const isThankYou = route === '/thank-you'
+  const isServicePage = isAbout || isSoc2Type1 || isSoc2Type2 || isSoc3 || isIso27001 || isIso27000 || isIso27701 || isCloudSecurityReview || isApiMicroservicesSecurity || isDroneSecurity || isIotSecurity || isHipaa || isRedTeaming || isWapt || isTraining || isPrivacy || isTerms
   const isHome = !isServicePage
   usePageMeta(isHome ? 'ITC India CyberSec — Cybersecurity Testing & Certification' : (isAbout ? 'About Us — ITC India CyberSec' : null), isHome ? 'ITC India Information Security Division provides VAPT, IoT and drone security testing, SOC 2, ISO 27001, HIPAA and cloud security compliance services.' : (isAbout ? 'Learn about ITC India Information Security Division, our mission, vision and values.' : null))
   const normalizedSearchQuery = searchQuery.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -442,6 +456,18 @@ function App() {
       window.removeEventListener('popstate', onRouteChange)
     }
   }, [])
+
+  useEffect(() => {
+    const path = window.location.pathname || '/'
+    const url = `https://cybersec.itcindia.org${path === '/' ? '/' : path}`
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = url
+  }, [route])
 
   useEffect(() => {
     if (isServicePage) {
@@ -578,9 +604,9 @@ function App() {
     setFormError('')
     try {
       await submitInquiry(form)
-      setFormSubmitted(true)
       form.reset()
-      setTimeout(() => setFormSubmitted(false), 5000)
+      setFormSubmitted(true)
+      setShowThankYou(true)
     } catch (error) {
       setFormError(error.message)
     } finally {
@@ -726,7 +752,7 @@ function App() {
     },
     {
       q: 'Why choose us?',
-      a: 'ITC India combines NABL-accredited laboratory infrastructure, specialized IoT and Drone security testing SOPs, seasoned CISSP/CEH certified auditors, and an end-to-end pathway from gap analysis to global certification.'
+      a: 'ITC India combines established laboratory infrastructure, specialized IoT and Drone security testing SOPs, seasoned CISSP/CEH certified auditors, and an end-to-end pathway from gap analysis to global certification.'
     }
   ]
 
@@ -987,6 +1013,20 @@ function App() {
               </li>
 
               <li><a href="/drone-security" onClick={() => setMobileMenuOpen(false)}>Drone Testing</a></li>
+              <li>
+                <a
+                  href="/training"
+                  onClick={(e) => {
+                    if (isTraining) {
+                      e.preventDefault()
+                      window.scrollTo({ top: 0, behavior: 'smooth' })
+                    }
+                    setMobileMenuOpen(false)
+                  }}
+                >
+                  Training
+                </a>
+              </li>
               <li><a href="/contact" className="nav-cta" onClick={() => setMobileMenuOpen(false)}>Get Started</a></li>
             </ul>
 
@@ -1017,65 +1057,45 @@ function App() {
       {isHipaa && <HipaaPage />}
       {isRedTeaming && <RedTeamingPage />}
       {isWapt && <WaptPage />}
+      {isTraining && <TrainingPage />}
+{isThankYou && (
+  <main className="svc-page">
+    <section className="svc-hero svc-hero-grid-solo">
+      <div className="container">
+        <div className="svc-hero-content">
+          <div className="svc-eyebrow">Thank You</div>
+          <h1 className="svc-hero-title">Your inquiry has been <span className="highlight-text">received</span></h1>
+          <p className="svc-hero-text">Our team will contact you within 24 business hours. A confirmation has been sent to your email.</p>
+          <div className="svc-hero-actions">
+            <a href="/" className="btn btn-orange">Back to Home</a>
+            <a href="/contact" className="btn btn-glass">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+)}
 
       {isHome && (
       <>
       {/* ===== HERO SECTION ===== */}
       <section className="hero-section">
-        {/* Background Image Slider */}
-        <div className="hero-slider-track">
-          {heroSlides.map((slide, idx) => (
-            <div
-              key={idx}
-              className={`hero-slide ${idx === currentSlide ? 'active' : ''}`}
-            >
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                className="hero-slide-img"
-              />
-              <div className="hero-slide-overlay"></div>
-            </div>
-          ))}
-        </div>
-
-        {/* Slider Controls */}
-        <button
-          type="button"
-          className="hero-slider-arrow hero-slider-prev"
-          onClick={prevSlide}
-          aria-label="Previous slide"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        </button>
-        <button
-          type="button"
-          className="hero-slider-arrow hero-slider-next"
-          onClick={nextSlide}
-          aria-label="Next slide"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </button>
-
-        {/* Slide Indicators */}
-        <div className="hero-slider-dots">
-          {heroSlides.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              className={`hero-slider-dot ${idx === currentSlide ? 'active' : ''}`}
-              onClick={() => setCurrentSlide(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-            />
-          ))}
+        {/* Static Background Image */}
+        <div className="hero-slide active">
+          <img
+            src={heroSlides[0].image}
+            alt={heroSlides[0].alt}
+            className="hero-slide-img"
+          />
+          <div className="hero-slide-overlay"></div>
         </div>
 
         <div className="container">
           <div className="hero-content">
 
             <h1 className="hero-title">
-              <span className="highlight">Cybersecurity</span> &amp; Compliance<br />
-              for <span className="highlight">Modern Business</span>
+               <span className="highlight">Cybersecurity</span> &amp; Compliance<br />
+              Services <span className="highlight">in India</span>
             </h1>
 
             <p className="hero-subtitle">
@@ -1083,15 +1103,11 @@ function App() {
             </p>
 
             <div className="hero-buttons">
-              <a href="/contact" className="btn btn-orange">Book a Free Security Audit &rarr;</a>
+              <a href="/contact" className="btn btn-orange">Get a Free Scoping Call &rarr;</a>
               <a href="#audits" className="btn btn-glass">Explore Our Services &darr;</a>
             </div>
 
             <div className="hero-counters">
-              <div className="hero-counter">
-                <h4>265+</h4>
-                <p>Threats Neutralized</p>
-              </div>
               <div className="hero-counter">
                 <h4>125+</h4>
                 <p>Security Audits</p>
@@ -1101,8 +1117,12 @@ function App() {
                 <p>Clients Protected</p>
               </div>
               <div className="hero-counter">
-                <h4>99%</h4>
-                <p>Service Uptime</p>
+                <h4>30+</h4>
+                <p>Security Experts</p>
+              </div>
+              <div className="hero-counter">
+                <h4>24hr</h4>
+                <p>Response Time</p>
               </div>
             </div>
           </div>
@@ -1356,9 +1376,9 @@ function App() {
                 </p>
               </div>
 
-              <a href="/wapt" className="btn btn-orange">
-                Know More →
-              </a>
+<a href="/contact" className="btn btn-orange">
+                 Know More →
+               </a>
             </div>
           </div>
         </div>
@@ -1380,19 +1400,19 @@ function App() {
               className={`industry-tab ${activeIndustry === 'healthcare' ? 'active' : ''}`}
               onClick={() => setActiveIndustry('healthcare')}
             >
-              🏥 Healthcare
+              Healthcare
             </button>
             <button
               className={`industry-tab ${activeIndustry === 'technology' ? 'active' : ''}`}
               onClick={() => setActiveIndustry('technology')}
             >
-              💻 Technology
+              Technology
             </button>
             <button
               className={`industry-tab ${activeIndustry === 'education' ? 'active' : ''}`}
               onClick={() => setActiveIndustry('education')}
             >
-              🎓 Education
+              Education
             </button>
           </div>
 
@@ -1405,7 +1425,7 @@ function App() {
 
               <div className="industry-detail-grid">
                 <div className="detail-col threats">
-                  <h4>⚠️ Key Threats</h4>
+                  <h4>Key Threats</h4>
                   <ul>
                     <li>Ransomware attacks targeting hospital infrastructure</li>
                     <li>Medical identity theft &amp; patient records exposure</li>
@@ -1415,7 +1435,7 @@ function App() {
                 </div>
 
                 <div className="detail-col approach">
-                  <h4>🎯 Our Approach</h4>
+                  <h4>Our Approach</h4>
                   <ul>
                     <li>HIPAA compliance auditing &amp; gap assessments</li>
                     <li>Medical device &amp; telemetry security testing</li>
@@ -1425,7 +1445,7 @@ function App() {
                 </div>
 
                 <div className="detail-col results">
-                  <h4>✅ Expected Results</h4>
+                  <h4>Expected Results</h4>
                   <ul>
                     <li><strong>PHI protection</strong> aligned with HIPAA safeguards</li>
                     <li><strong>Secured medical endpoints</strong> &amp; clinical networks</li>
@@ -1445,7 +1465,7 @@ function App() {
 
               <div className="industry-detail-grid">
                 <div className="detail-col threats">
-                  <h4>⚠️ Key Threats</h4>
+                  <h4>Key Threats</h4>
                   <ul>
                     <li>API authorization bypass &amp; business logic flaws</li>
                     <li>Cloud misconfigurations (AWS, Azure, GCP)</li>
@@ -1455,7 +1475,7 @@ function App() {
                 </div>
 
                 <div className="detail-col approach">
-                  <h4>🎯 Our Approach</h4>
+                  <h4>Our Approach</h4>
                   <ul>
                     <li>End-to-end WAPT &amp; Mobile App Security Testing</li>
                     <li>Cloud security architecture reviews &amp; IAM checks</li>
@@ -1465,7 +1485,7 @@ function App() {
                 </div>
 
                 <div className="detail-col results">
-                  <h4>✅ Expected Results</h4>
+                  <h4>Expected Results</h4>
                   <ul>
                     <li><strong>100% audit readiness</strong> for SOC 2 &amp; ISO 27001</li>
                     <li><strong>Elimination</strong> of critical OWASP vulnerabilities</li>
@@ -1485,7 +1505,7 @@ function App() {
 
               <div className="industry-detail-grid">
                 <div className="detail-col threats">
-                  <h4>⚠️ Key Threats</h4>
+                  <h4>Key Threats</h4>
                   <ul>
                     <li>Student PII exposure &amp; data leaks</li>
                     <li>Distributed Denial of Service (DDoS) during exams</li>
@@ -1495,7 +1515,7 @@ function App() {
                 </div>
 
                 <div className="detail-col approach">
-                  <h4>🎯 Our Approach</h4>
+                  <h4>Our Approach</h4>
                   <ul>
                     <li>Web portal &amp; learning management system (LMS) VAPT</li>
                     <li>Campus network segmentation &amp; Wi-Fi security audits</li>
@@ -1505,7 +1525,7 @@ function App() {
                 </div>
 
                 <div className="detail-col results">
-                  <h4>✅ Expected Results</h4>
+                  <h4>Expected Results</h4>
                   <ul>
                     <li><strong>Uncompromised student data privacy</strong> standards</li>
                     <li><strong>Resilient learning portals</strong> during high-load periods</li>
@@ -1624,7 +1644,7 @@ function App() {
         <div className="container">
           <div className="section-header">
             <div className="section-label">Client Endorsements</div>
-            <h2 className="section-title">Globally Trusted by <span className="highlight-text">Leading Companies</span></h2>
+            <h2 className="section-title">What Our <span className="highlight-text">Clients Say</span></h2>
             <p className="section-subtitle">
               Read how our cybersecurity audits and certifications helped our partners accelerate compliance and resilience.
             </p>
@@ -1634,7 +1654,7 @@ function App() {
             <div className="testimonial-card">
               <div className="quote-mark">&ldquo;</div>
               <blockquote>
-                I am very satisfied with the result and the recommendations of the audit report. It was an eye opener.
+                We appreciate ITC India's expertise and clear communication throughout the VAPT assessment. The team was supportive in explaining findings, and we look forward to smooth coordination, effective remediation guidance, and timely retesting support.
               </blockquote>
               <div className="testimonial-author">
                 <div className="author-avatar">MO</div>
@@ -1648,7 +1668,7 @@ function App() {
             <div className="testimonial-card featured-testimonial">
               <div className="quote-mark">&ldquo;</div>
               <blockquote>
-                CyberSec’s ISO 27001 policy templates saved us months of effort and simplified our entire compliance journey. Everything was structured, practical, and ready for immediate implementation.
+                We appreciated the professionalism, technical expertise, and support provided by the ITC India team throughout the VAPT assessment. The findings were clearly communicated, and the team was helpful in clarifying security issues. We would appreciate continued support with timely updates, clear remediation guidance, and efficient coordination during retesting and certification.
               </blockquote>
               <div className="testimonial-author">
                 <div className="author-avatar orange-avatar">SH</div>
@@ -1662,13 +1682,27 @@ function App() {
             <div className="testimonial-card">
               <div className="quote-mark">&ldquo;</div>
               <blockquote>
-                The false positive rate is remarkably low compared to other tools we have used. The AI powered reporting is a game changer for our security team.
+                The ITC India team was supportive and professional throughout the AI testing process. Their feedback was helpful, and communication was smooth, making the overall testing experience positive.
               </blockquote>
               <div className="testimonial-author">
                 <div className="author-avatar">SA</div>
                 <div className="author-info">
                   <h4>Shrijan Agarwal</h4>
-                  <p>Director</p>
+                  <p>Security Lead, Fintech Company</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="testimonial-card">
+              <div className="quote-mark">&ldquo;</div>
+              <blockquote>
+                We appreciate ITC India's structured approach and professional support during the IoT software testing process. The team demonstrated strong technical understanding and communicated observations effectively, making the overall assessment experience smooth and productive.
+              </blockquote>
+              <div className="testimonial-author">
+                <div className="author-avatar">BI</div>
+                <div className="author-info">
+                  <h4>BIIOT</h4>
+                  <p>Client</p>
                 </div>
               </div>
             </div>
@@ -1813,7 +1847,7 @@ function App() {
               <div className="section-label">Get In Touch</div>
               <h2>Contact Us</h2>
               <p className="contact-lead">
-                Reach out for audits, compliance, or cybersecurity consultations. Our NABL-accredited team is ready to evaluate your requirements.
+                Reach out for audits, compliance, or cybersecurity consultations. Our experienced team is ready to evaluate your requirements.
               </p>
 
               <div className="contact-details-list">
@@ -1829,7 +1863,7 @@ function App() {
                   <span className="detail-icon"><Icon name="mail" /></span>
                   <div>
                     <h4>Email Inquiries</h4>
-                    <p><a href="mailto:cybersec@itcindia.org">cybersec@itcindia.org</a></p>
+                    <p><a href="mailto:cybersec@itcindia.org" onClick={() => trackContactClick('Email (Contact Page)')}>cybersec@itcindia.org</a></p>
                   </div>
                 </div>
 
@@ -1837,7 +1871,7 @@ function App() {
                   <span className="detail-icon"><Icon name="phone" /></span>
                   <div>
                     <h4>Call Support</h4>
-                    <p><a href="tel:+919316473033">+91 93164 73033</a></p>
+                    <p><a href="tel:+919056742775" onClick={() => trackContactClick('Call (Contact Page)')}>+91 90567 42775</a></p>
                   </div>
                 </div>
               </div>
@@ -1856,7 +1890,7 @@ function App() {
                   <p>Our cybersecurity and audit team has received your inquiry and will contact you within 24 business hours.</p>
                 </div>
               ) : (
-                <form className="inquiry-form" onSubmit={handleFormSubmit}>
+                <form className="inquiry-form" method="post" onSubmit={handleFormSubmit}>
                   <h3>Schedule an Assessment</h3>
                   <p className="form-note">Select your inquiry type and provide project details.</p>
 
@@ -1870,13 +1904,13 @@ function App() {
                       onChange={(e) => setInquiryType(e.target.value)}
                       required
                     >
+<option value="" disabled>Select an inquiry type</option>
                       <option value="Audit">Audit</option>
-                      <option value="ISO 27001">ISO 27001</option>
                       <option value="ISO 27000">ISO 27000</option>
                       <option value="ISO 27701">ISO 27701</option>
-                      <option value="SOC L2">SOC L2 (SOC 2 Audit)</option>
-                      <option value="SOC L3">SOC L3 (SOC 3 Audit)</option>
-                      <option value="HIPAA">HIPAA Audit</option>
+                      <option value="SOC 2 Type II Readiness">SOC 2 Type II Readiness</option>
+                      <option value="SOC 3 Readiness">SOC 3 Readiness</option>
+                      <option value="HIPAA Readiness">HIPAA Readiness</option>
                       <option value="WAPT">WAPT (Website Testing)</option>
                       <option value="VAPT">VAPT (Application Testing)</option>
                       <option value="AI/ML Testing">AI/ML Testing</option>
@@ -1890,24 +1924,24 @@ function App() {
                   <div className="form-row-2">
                     <div className="form-group">
                       <label htmlFor="fullName">Full Name *</label>
-                      <input id="fullName" name="fullName" type="text" className="form-input" placeholder="e.g. Rahul Sharma" required />
+                      <input id="fullName" name="fullName" type="text" autoComplete="name" className="form-input" placeholder="e.g. Rahul Sharma" required />
                     </div>
 
                     <div className="form-group">
                       <label htmlFor="workEmail">Work Email *</label>
-                      <input id="workEmail" name="email" type="email" className="form-input" placeholder="name@company.com" required />
+                      <input id="workEmail" name="email" type="email" autoComplete="email" className="form-input" placeholder="name@company.com" required />
                     </div>
                   </div>
 
                   <div className="form-row-2">
                     <div className="form-group">
                       <label htmlFor="phoneNum">Phone Number *</label>
-                      <input id="phoneNum" name="phone" type="tel" className="form-input" placeholder="+91 98765 43210" required />
+                      <input id="phoneNum" name="phone" type="tel" autoComplete="tel" className="form-input" placeholder="+91 98765 43210" required />
                     </div>
 
                     <div className="form-group">
                       <label htmlFor="orgName">Organization / Company *</label>
-                      <input id="orgName" name="organization" type="text" className="form-input" placeholder="Company Name" required />
+                      <input id="orgName" name="organization" type="text" autoComplete="organization" className="form-input" placeholder="Company Name" required />
                     </div>
                   </div>
 
@@ -1917,7 +1951,7 @@ function App() {
                   </div>
 
                   <div className="form-checkbox-group">
-                    <input type="checkbox" id="subscribe" name="subscribe" value="yes" defaultChecked />
+                    <input type="checkbox" id="subscribe" name="subscribe" value="yes" />
                     <label htmlFor="subscribe">Subscribe to security &amp; compliance updates</label>
                   </div>
 
@@ -1927,8 +1961,9 @@ function App() {
                   {formError && <p className="form-error" role="alert">{formError}</p>}
 
                   <button type="submit" className="btn btn-orange btn-full" disabled={formSubmitting}>
-                    {formSubmitting ? 'Sending...' : 'Send Message'}
+                    {formSubmitting ? 'Sending...' : 'Get My Free Quote'}
                   </button>
+                <p className="form-note">Reply within 24 business hours.</p>
                 </form>
               )}
             </div>
@@ -1958,7 +1993,7 @@ function App() {
                 Elevating global security standards through advanced VAPT, IoT security, and comprehensive compliance frameworks. Your trusted partner in digital resilience.
               </p>
               <div className="footer-social">
-                <a href="mailto:cybersec@itcindia.org" aria-label="Email damnart.seo@gmail.com, devkumar.swipe@gmail.com, and cybersec@itcindia.org">
+                <a href="mailto:info@itcindia.org,cybersec@itcindia.org" aria-label="Email info@itcindia.org and cybersec@itcindia.org" onClick={() => trackContactClick('Email (Footer)')}>
                   <svg className="footer-email-logo" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M3 7 5.5 5v13H3z" />
                     <path fill="#EA4335" d="m3 7 2.5-2 6.5 5-2.2 2z" />
@@ -1966,7 +2001,7 @@ function App() {
                     <path fill="#34A853" d="M18.5 9 21 7v11h-2.5z" />
                   </svg>
                 </a>
-                <a href="tel:+919316473033" aria-label="Phone">
+                <a href="tel:+919056742775" aria-label="Phone" onClick={() => trackContactClick('Call (Footer)')}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.05 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92Z" /></svg>
                 </a>
                 <a href="https://www.linkedin.com/company/cyber-sec-ai/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
@@ -2002,6 +2037,7 @@ function App() {
               <h4>Company &amp; Contact</h4>
               <ul>
                 <li><a href="/about">About Us</a></li>
+                <li><a href="/training">Training &amp; Internship</a></li>
                 <li><a href="#testimonials">Trust &amp; Safety</a></li>
                 <li><a href="/contact">Contact</a></li>
                 <li><a href="/privacy-policy">Privacy Policy</a></li>
@@ -2029,16 +2065,27 @@ function App() {
           </button>
         )}
         <a
+          className="floating-btn floating-btn-call"
+          href="tel:+919056742775"
+          aria-label="Call us"
+          onClick={() => trackContactClick('Call (Floating)')}
+        >
+          <Icon name="phone" />
+          <span className="floating-label">Call</span>
+        </a>
+        <a
           className="floating-btn floating-btn-whatsapp"
-          href="https://wa.me/919316473033"
+          href="https://wa.me/919056742775"
           target="_blank"
           rel="noreferrer"
           aria-label="Chat with us on WhatsApp"
+          onClick={() => trackContactClick('WhatsApp')}
         >
           <Icon name="whatsapp" />
           <span className="floating-label">WhatsApp</span>
         </a>
       </div>
+      <ThankYouPopup open={showThankYou} onClose={() => setShowThankYou(false)} />
     </>
   )
 }

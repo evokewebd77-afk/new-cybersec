@@ -17,7 +17,7 @@ export default function TermsPage() {
         <p>These terms are governed by the laws of India.</p>
         <h3>Privacy</h3>
         <p>Our collection and use of personal information is described in our <a href="/privacy-policy">Privacy Policy</a>.</p>
-        <p>Email: cybersec@itcindia.org. Phone: +91 93164 73033.</p>
+        <p>Email: cybersec@itcindia.org. Phone: +91 90567 42775.</p>
       </div>
     </section>
   )

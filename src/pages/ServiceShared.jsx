@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Icon from '../components/Icon'
+import ThankYouPopup from '../components/ThankYouPopup'
 import { submitInquiry } from '../lib/submitInquiry'
 
 export function usePageMeta(title, description) {
@@ -281,6 +282,7 @@ export function ServiceContact({
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
+  const [showThankYou, setShowThankYou] = useState(false)
   const [inquiryType, setInquiryType] = useState(defaultInquiry)
 
   const handleFormSubmit = async (e) => {
@@ -292,10 +294,10 @@ export function ServiceContact({
     setFormError('')
     try {
       await submitInquiry(form)
-      setFormSubmitted(true)
       form.reset()
       setInquiryType(defaultInquiry)
-      setTimeout(() => setFormSubmitted(false), 5000)
+      setFormSubmitted(true)
+      setShowThankYou(true)
     } catch (error) {
       setFormError(error.message)
     } finally {
@@ -322,26 +324,26 @@ export function ServiceContact({
               <p>Our cybersecurity and audit team has received your inquiry and will contact you within 24 business hours.</p>
             </div>
           ) : (
-            <form className="inquiry-form" onSubmit={handleFormSubmit}>
+            <form className="inquiry-form" method="post" onSubmit={handleFormSubmit}>
               <div className="form-row-2">
                 <div className="form-group">
                   <label htmlFor="svcFullName">Full Name</label>
-                  <input id="svcFullName" name="fullName" type="text" className="form-input" placeholder="Full Name" required />
+                  <input id="svcFullName" name="fullName" type="text" autoComplete="name" className="form-input" placeholder="Full Name" required />
                 </div>
                 <div className="form-group">
                   <label htmlFor="svcEmail">Email Address</label>
-                  <input id="svcEmail" name="email" type="email" className="form-input" placeholder="Email Address" required />
+                  <input id="svcEmail" name="email" type="email" autoComplete="email" className="form-input" placeholder="Email Address" required />
                 </div>
               </div>
 
               <div className="form-row-2">
                 <div className="form-group">
                   <label htmlFor="svcPhone">Phone Number</label>
-                  <input id="svcPhone" name="phone" type="tel" className="form-input" placeholder="Phone Number" required />
+                  <input id="svcPhone" name="phone" type="tel" autoComplete="tel" className="form-input" placeholder="Phone Number" required />
                 </div>
                 <div className="form-group">
                   <label htmlFor="svcOrg">Company / Organization</label>
-                  <input id="svcOrg" name="organization" type="text" className="form-input" placeholder="Company / Organization" required />
+                  <input id="svcOrg" name="organization" type="text" autoComplete="organization" className="form-input" placeholder="Company / Organization" required />
                 </div>
               </div>
 
@@ -407,7 +409,7 @@ export function ServiceContact({
               </div>
 
               <div className="form-checkbox-group">
-                <input type="checkbox" id="svcSubscribe" name="subscribe" value="yes" defaultChecked />
+                <input type="checkbox" id="svcSubscribe" name="subscribe" value="yes" />
                 <label htmlFor="svcSubscribe">Subscribe to security &amp; compliance updates</label>
               </div>
 
@@ -415,12 +417,14 @@ export function ServiceContact({
               <input type="hidden" name="formSource" value={`Service Page - ${heading}`} />
               {formError && <p className="form-error" role="alert">{formError}</p>}
               <button type="submit" className="btn btn-orange btn-full" disabled={formSubmitting}>
-                {formSubmitting ? 'Sending...' : 'Send Message'}
+                {formSubmitting ? 'Sending...' : 'Get My Free Quote'}
               </button>
+              <p className="form-note">Reply within 24 business hours.</p>
             </form>
           )}
         </div>
       </div>
+      <ThankYouPopup open={showThankYou} onClose={() => setShowThankYou(false)} />
     </section>
   )
 }

@@ -83,7 +83,7 @@ export default function PrivacyPage() {
           ITC India Pvt. Ltd.<br />
           Mohali, Punjab, India<br />
           Email: cybersec@itcindia.org<br />
-          Phone: +91 93164 73033
+          Phone: +91 90567 42775
         </p>
         <p><em>Last updated: November 2026</em></p>
       </div>

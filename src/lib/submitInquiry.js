@@ -1,5 +1,5 @@
 const APPS_SCRIPT_WEB_APP_URL =
-  'https://script.google.com/macros/s/AKfycbytzBGrV1nYK8uJtMXN16xgOh-gzAnE7vO2_SeaDaM9PyEHz7gfyri_9Jsa_qeXpl59/exec'
+  'https://script.google.com/macros/s/AKfycbyeXbrhGEBlubIy3bmmib-4mLpKwBsqLSFJ-kIXCRXHLuuEgJi194iubfoI6K01jjeN/exec'
 
 export async function submitInquiry(form) {
   if (!APPS_SCRIPT_WEB_APP_URL) {
