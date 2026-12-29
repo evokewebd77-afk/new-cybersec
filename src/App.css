@@ -1768,28 +1768,42 @@ img { max-width: 100%; display: block; }
 }
 
 .cert-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 22px;
 }
 
 .cert-card {
+  flex: 1 1 320px;
+  max-width: 560px;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   padding: 30px 22px;
-  text-decoration: none;
   display: flex;
   flex-direction: column;
-  transition: all 0.35s ease;
   position: relative;
   box-shadow: var(--shadow-sm);
 }
 
-.cert-card:hover {
+a.cert-card {
+  text-decoration: none;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+a.cert-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
   border-color: rgba(31, 111, 229, 0.3);
+}
+
+.cert-card-img {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin: 0 auto 20px;
 }
 
 .cert-tag {
@@ -1834,127 +1848,6 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-}
-
-/* ===== ISO CERTIFICATE SECTION ===== */
-.iso-cert-section {
-  background: var(--white);
-}
-
-.iso-cert-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 46px;
-  align-items: center;
-}
-
-.iso-cert-preview {
-  position: relative;
-  display: block;
-  background: var(--body-bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  padding: 18px;
-  box-shadow: var(--shadow-md);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.iso-cert-preview:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-}
-
-.iso-cert-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
-}
-
-.iso-cert-zoom {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  font-family: var(--font-std);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--blue);
-}
-
-.iso-cert-details h3 {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--navy-deep);
-  margin-bottom: 14px;
-}
-
-.iso-cert-details > p {
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin-bottom: 22px;
-}
-
-.iso-cert-meta {
-  list-style: none;
-  margin-bottom: 24px;
-  border-top: 1px dashed var(--line);
-}
-
-.iso-cert-meta li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px dashed var(--line);
-  font-family: var(--font-body);
-  font-size: 14.5px;
-}
-
-.iso-cert-meta strong {
-  color: var(--navy-deep);
-  font-weight: 700;
-}
-
-.iso-cert-meta span {
-  color: var(--blue);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.iso-cert-scope {
-  background: var(--body-bg);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--blue);
-  border-radius: var(--radius-sm);
-  padding: 18px 20px;
-  margin-bottom: 26px;
-}
-
-.iso-cert-scope h4 {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--navy-deep);
-  margin-bottom: 8px;
-}
-
-.iso-cert-scope p {
-  font-family: var(--font-body);
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-.iso-cert-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
 }
 
 /* ===== TESTIMONIALS SECTION ===== */
@@ -3990,8 +3883,6 @@ img { max-width: 100%; display: block; }
   .iot-overview-grid { grid-template-columns: 1fr; }
   .iot-cert-features { grid-template-columns: 1fr; }
   .software-vapt-grid { grid-template-columns: 1fr; }
-  .cert-cards-grid { grid-template-columns: repeat(2, 1fr); }
-  .iso-cert-grid { grid-template-columns: 1fr; gap: 32px; max-width: 680px; margin: 0 auto; }
   .partner-wordmark { flex: 0 0 calc((100% - 36px) / 3); }
   .testimonials-grid { grid-template-columns: 1fr; }
   .lab-grid { grid-template-columns: repeat(2, 1fr); }
@@ -4351,13 +4242,6 @@ img { max-width: 100%; display: block; }
   .industry-detail-grid {
     grid-template-columns: 1fr;
   }
-
-  .cert-cards-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .iso-cert-details h3 { font-size: 23px; }
-  .iso-cert-meta li { flex-direction: column; align-items: flex-start; gap: 2px; }
 
   .partners-grid {
     gap: 12px;

@@ -1555,70 +1555,19 @@ const isThankYou = route === '/thank-you'
           </div>
 
           <div className="cert-cards-grid">
-            <a href="/iso-27001" className="cert-card">
+            <a href="/ISO.pdf" target="_blank" rel="noopener noreferrer" className="cert-card">
+              <img src="/iso27001.png" alt="ISO/IEC 27001" className="cert-card-img" />
               <div className="cert-tag blue-tag">Information Security</div>
               <h3>ISO/IEC 27001</h3>
               <p>Establishes best practices for managing and protecting sensitive business and customer information.</p>
             </a>
 
-            <a href="/iso-27000" className="cert-card">
-              <div className="cert-tag orange-tag">Security Overview</div>
-              <h3>ISO/IEC 27000</h3>
-              <p>Defines the vocabulary and foundational concepts for the entire ISO 27000 family of information security standards.</p>
+            <a href="/Certificate%20TC-6601.pdf.pdf" target="_blank" rel="noopener noreferrer" className="cert-card">
+              <img src="/iso17025.webp" alt="ISO/IEC 17025" className="cert-card-img" />
+              <div className="cert-tag blue-tag">Laboratory Accreditation</div>
+              <h3>ISO/IEC 17025</h3>
+              <p>Defines the general requirements for the competence, impartiality, and consistent operation of testing and calibration laboratories.</p>
             </a>
-
-            <a href="/iot-security" className="cert-card">
-              <div className="cert-tag green-tag">IoT Security</div>
-              <h3>ETSI EN 303 645</h3>
-              <p>Defines cybersecurity requirements for consumer IoT devices to prevent common security threats.</p>
-            </a>
-
-            <a href="/iso-27701" className="cert-card">
-              <div className="cert-tag purple-tag">Privacy Management</div>
-              <h3>ISO/IEC 27701</h3>
-              <p>Enhances privacy governance by defining controls for personal data protection and compliance.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== SECTION 5B: ISO CERTIFICATE ===== */}
-      <section id="iso-certificate" className="section-padding iso-cert-section">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-label">Certificate of Compliance</div>
-            <h2 className="section-title">ISO/IEC <span className="highlight-text">27001:2022</span> Certified</h2>
-            <p className="section-subtitle">
-              Institute of Testing and Certification India Private Limited has been independently assessed and is compliant with ISO/IEC 27001:2022 for Information Security Management Systems.
-            </p>
-          </div>
-
-          <div className="iso-cert-grid">
-            <a href="/ISO.pdf" target="_blank" rel="noopener noreferrer" className="iso-cert-preview" aria-label="View ISO/IEC 27001:2022 certificate PDF">
-              <img src="/iso-27001-certificate.webp" alt="ISO/IEC 27001:2022 Certificate of Compliance — Institute of Testing and Certification India Private Limited" />
-              <span className="iso-cert-zoom">View Full Certificate ↗</span>
-            </a>
-
-            <div className="iso-cert-details">
-              <div className="cert-tag blue-tag">Information Security Management</div>
-              <h3>Certificate of Compliance</h3>
-              <p>
-                Independently assessed and compliant with the requirements of ISO/IEC 27001:2022 — Information Security Management Systems (Information Security, Cybersecurity and Privacy Protection).
-              </p>
-              <ul className="iso-cert-meta">
-                <li><strong>Certificate No.</strong><span>EU/ISMS/02280</span></li>
-                <li><strong>Date of Initial Registration</strong><span>23-12-2026</span></li>
-                <li><strong>Date of Recertification</strong><span>22-12-2029</span></li>
-              </ul>
-              <div className="iso-cert-scope">
-                <h4>Certified Scope</h4>
-                <p>Information Security Management System covering testing services, VAPT Testing, Gap Assessment for Information Security Management System against ISO/IEC Standards, SOC 2 Trust Service Criteria, DPDP Act, GDPR.</p>
-              </div>
-              <div className="iso-cert-actions">
-                <a href="/ISO.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-orange">View Certificate →</a>
-                <a href="/ISO.pdf" download="ITC-India-ISO-27001-2022.pdf" className="btn btn-outline-blue">Download PDF ↓</a>
-              </div>
-            </div>
           </div>
         </div>
       </section>
